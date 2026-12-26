@@ -72,6 +72,8 @@ void llcp_init(void) {
 
   /* total number of buffers for LLCP */
   pool_count = GKI_poolcount(LLCP_POOL_ID);
+  /* with DYN_ALLOC the buffers come on demand and the pool counts none */
+  if (pool_count == 0) pool_count = GKI_BUF3_MAX;
 
   /* number of buffers for receiving data */
   llcp_cb.num_rx_buff = (pool_count * LLCP_RX_BUFF_RATIO) / 100;
